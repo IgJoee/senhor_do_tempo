@@ -1,5 +1,7 @@
 // ===== AJUSTES =====
-const TEMP_CALOR = 22;      // a partir daqui o fundo fica laranja
+const TEMP_FRIO = 15;       // nesta temperatura (ou menos) fica todo azul
+const TEMP_MEDIA = 25;      // meio termo entre azul e laranja
+const TEMP_CALOR = 30;      // nesta temperatura (ou mais) fica todo laranja
 const LUZ_SOL = 50;         // a partir daqui (%) é ENSOLARADO
 const LUZ_NOITE = 10;       // abaixo disso (%) é NOITE; entre os dois, NUBLADO
 
@@ -20,7 +22,12 @@ function aplicar(d) {
   const temp = ler(d, "temperatura", "temp");
   if (temp !== null) {
     mostrar("valor-temperatura", Math.round(temp) + "°C");
-    document.body.dataset.temp = Number(temp) >= TEMP_CALOR ? "calor" : "frio";
+    // 0% = frio, 50% = média, 100% = calor
+    const t = Number(temp);
+    const calor = t <= TEMP_MEDIA
+      ? (t - TEMP_FRIO) / (TEMP_MEDIA - TEMP_FRIO) * 50
+      : 50 + (t - TEMP_MEDIA) / (TEMP_CALOR - TEMP_MEDIA) * 50;
+    document.body.style.setProperty("--calor", Math.min(100, Math.max(0, calor)) + "%");
   }
 
   const umidade = ler(d, "umidade", "umidade");

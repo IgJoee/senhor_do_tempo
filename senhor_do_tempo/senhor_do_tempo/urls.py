@@ -19,6 +19,6 @@ from django.urls import path
 from painel import views
 
 urlpatterns = [
-    path("estacao/", views.index),
+    path("", views.index),
     path("estacao/dados/", views.dados),
 ]
