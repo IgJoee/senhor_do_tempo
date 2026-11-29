@@ -5,7 +5,10 @@ const TEMP_CALOR = 30;      // nesta temperatura (ou mais) fica todo laranja
 const LUZ_SOL = 50;         // a partir daqui (%) é ENSOLARADO
 const LUZ_NOITE = 10;       // abaixo disso (%) é NOITE; entre os dois, NUBLADO
 
-// Teste: /estacao/?temp=15&umidade=40&chuva=1&luz=60
+const AR_MODERADO = 100;    // gas_adc a partir daqui é MODERADA
+const AR_RUIM = 121;        // acima disso é RUIM
+
+// Teste: /estacao/?temp=15&umidade=40&chuva=1&luz=60&gas=500
 const teste = new URLSearchParams(location.search);
 
 function mostrar(id, texto) {
@@ -57,11 +60,25 @@ function aplicar(d) {
   }
 }
 
+function aplicarAr(d) {
+  const gas = ler(d, "gas_adc", "gas");
+  if (gas === null) return;
+  let nivel = "BOA";
+  if (Number(gas) > AR_RUIM) nivel = "RUIM";
+  else if (Number(gas) >= AR_MODERADO) nivel = "MODERADA";
+  mostrar("valor-ar", nivel);
+  document.body.dataset.ar = nivel;
+}
+
+if (teste.has("gas")) aplicarAr({});
+
 async function atualizar() {
   try {
     const resposta = await fetch("/estacao/dados/", { cache: "no-store" });
     if (!resposta.ok) throw new Error("servidor");
-    aplicar(await resposta.json());
+    const dados = await resposta.json();
+    aplicar(dados);
+    aplicarAr(dados);
   } catch (erro) {
     console.error(erro);
   }

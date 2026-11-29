@@ -229,3 +229,59 @@ body{
     .container_temp{ width: 92vw; height: 92dvh; gap: 0; justify-content: space-evenly; }
     .cards ul{ display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; gap: calc(30 * var(--u)); margin-top: 0; }
 }
+
+/* ===== Qualidade do ar ===== */
+.cards ul{
+    gap: calc(40 * var(--u));
+}
+#ar .container{
+    text-align: center;
+    background: #7f8c99;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+#ar .titulo{
+    font-size: calc(30 * var(--u));
+}
+#ar .dado{
+    font-size: calc(46 * var(--u));
+}
+/* boa: verde com folhinha | moderada: azul com poucas nuvens | ruim: cinza com muitas */
+body[data-ar="BOA"] #ar .container{
+    position: relative;
+    background: linear-gradient(135deg, #2fb96f, #9be38c);
+}
+body[data-ar="BOA"] #ar .container::before{
+    content: "";
+    position: absolute;
+    top: calc(14 * var(--u));
+    right: calc(18 * var(--u));
+    width: calc(60 * var(--u));
+    height: calc(60 * var(--u));
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><path d='M10 50 C6 22 28 6 54 6 C56 34 38 54 10 50Z' fill='%23b9f27c'/><path d='M6 56 C18 40 30 28 46 14' fill='none' stroke='%232e7d32' stroke-width='3' stroke-linecap='round'/></svg>") center / contain no-repeat;
+    transform-origin: bottom left;
+    animation: balancar 3s ease-in-out infinite;
+}
+body[data-ar="MODERADA"] #ar .container,
+body[data-ar="RUIM"] #ar .container{
+    background-size: calc(400 * var(--u)) calc(240 * var(--u)), auto;
+}
+body[data-ar="MODERADA"] #ar .container{
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240'><g transform='translate(20 5) scale(1.1)' fill='white' opacity='0.9'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(250 170) scale(1.0)' fill='white' opacity='0.85'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g></svg>"), linear-gradient(#1ea7ff, #8fd6ff);
+    animation: nuvens 20s linear infinite;
+}
+body[data-ar="RUIM"] #ar .container{
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240'><g transform='translate(0 0) scale(1.3)' fill='%23dfe3e7' opacity='0.9'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(110 12) scale(1.0)' fill='%23c3c9cf' opacity='0.9'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(200 -4) scale(1.4)' fill='%23eef0f2' opacity='0.8'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(310 18) scale(1.1)' fill='%23c3c9cf' opacity='0.9'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(40 160) scale(1.2)' fill='%23c3c9cf' opacity='0.85'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(140 175) scale(1.5)' fill='%23dfe3e7' opacity='0.85'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(270 155) scale(1.1)' fill='%23eef0f2' opacity='0.8'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(325 185) scale(1.0)' fill='%23dfe3e7' opacity='0.9'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(70 95) scale(0.8)' fill='%23dfe3e7' opacity='0.35'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g><g transform='translate(250 90) scale(0.9)' fill='%23c3c9cf' opacity='0.35'><circle cx='18' cy='22' r='12'/><circle cx='34' cy='15' r='15'/><circle cx='50' cy='23' r='11'/><rect x='18' y='22' width='32' height='12'/></g></svg>"), linear-gradient(#5f6870, #949ca4);
+    animation: nuvens 28s linear infinite;
+}
+@keyframes balancar{
+    0%, 100%{ transform: rotate(-12deg); }
+    50%{ transform: rotate(14deg); }
+}
+@keyframes nuvens{
+    from{ background-position: 0 0, 0 0; }
+    to{ background-position: calc(400 * var(--u)) 0, 0 0; }
+}
+@media (max-aspect-ratio: 1/1){
+    .cards ul{ gap: calc(30 * var(--u)); }
+    #ar{ grid-column: 1 / -1; }
+}
