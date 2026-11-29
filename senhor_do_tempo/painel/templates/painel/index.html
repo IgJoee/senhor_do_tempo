@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senhor do Tempo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Actor&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'painel/style.css' %}">
+    <script src="{% static 'painel/script.js' %}" defer></script>
+</head>
+
+<body>
+    <div class="container_temp">
+        <div class="titulo">TEMPERATURA</div>
+        <div class="dado">
+            <span id="valor-temperatura">--</span>
+        </div>
+
+        <div class="cards">
+            <ul>
+                <li id="umidade">
+                    <div class="container">
+                        <div class="titulo">UMIDADE</div>
+                        <div class="dado">
+                            <span id="valor-umidade">--</span>
+                        </div>
+                    </div>
+                </li>
+                <li id="pressao">
+                    <div class="container">
+                        <div class="titulo">PRESSÃO</div>
+                        <div class="dado">
+                            <span id="valor-pressao">--</span>
+                        </div>
+                    </div>
+                </li>
+                <li id="chuva">
+                    <div class="container">
+                        <div class="titulo">
+                            <span id="valor-chuva">--</span>
+                        </div>
+                    </div>
+                </li>
+                <li id="clima">
+                    <div class="container">
+                        <div class="titulo">
+                            <span id="valor-ceu">--</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>
